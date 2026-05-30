@@ -46,7 +46,7 @@ export default function SmoothScroll({ children }) {
       return;
     }
 
-    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+    window.scrollTo(0, 0);
   }, [location.pathname, location.search]);
 
   return <>{children}</>;

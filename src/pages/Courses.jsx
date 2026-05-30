@@ -100,8 +100,8 @@ export default function Courses() {
             <h1>Five courses.<br />One complete AI toolkit.</h1>
             <p>
               Each course is a self-contained sprint — built around real professional tasks,
-              not theoretical concepts. Pick one. Pick a few. Or take the full bundle and
-              earn the Master credential.
+              not theoretical concepts. Pick one. Pick a few. Or take the full 5-course
+              program and earn your AISkillAcademy certification.
             </p>
           </motion.div>
         </div>
@@ -228,8 +228,9 @@ export default function Courses() {
               </div>
               <h2 style={{ margin: '20px 0 12px' }}>Take all 5. Save ₹9,000.</h2>
               <p style={{ color: 'var(--ink-soft)', maxWidth: '520px' }}>
-                The Full Bundle is the most popular path — ₹21,000 instead of ₹30,000 when purchased individually.
-                Includes the AI Skill Academy Master credential and direct referrals into our hiring partner network.
+                The full 5-course program — 24 hours across all five courses — is the most popular path,
+                and it's required for your overall AISkillAcademy certification. Every course includes a
+                hands-on capstone project you build and keep.
               </p>
             </div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
