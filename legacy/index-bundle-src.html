@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AI Skill Academy — Learn the AI skills that get you hired</title>
+<meta name="description" content="5 courses · 20 days · Industry-recognized certification. Learn ChatGPT, Prompt Engineering, NotebookLM, AI-powered job search and no-code AI tools." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
+<template id="__bundler_thumbnail" data-bg-color="#f4f1ea">
+  <svg viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg">
+    <!-- Background paper -->
+    <rect width="1200" height="800" fill="#f4f1ea"/>
+    <!-- Dotted grid (sparse for thumbnail clarity) -->
+    <g fill="#1a1a1a" opacity="0.08">
+      <circle cx="200" cy="200" r="3"/><circle cx="400" cy="200" r="3"/><circle cx="600" cy="200" r="3"/><circle cx="800" cy="200" r="3"/><circle cx="1000" cy="200" r="3"/>
+      <circle cx="200" cy="400" r="3"/><circle cx="400" cy="400" r="3"/><circle cx="600" cy="400" r="3"/><circle cx="800" cy="400" r="3"/><circle cx="1000" cy="400" r="3"/>
+      <circle cx="200" cy="600" r="3"/><circle cx="400" cy="600" r="3"/><circle cx="600" cy="600" r="3"/><circle cx="800" cy="600" r="3"/><circle cx="1000" cy="600" r="3"/>
+    </g>
+    <!-- Big orange chip -->
+    <g transform="translate(360 280) rotate(-3)">
+      <rect x="0" y="0" width="480" height="240" fill="#ff4d2e" stroke="#1a1a1a" stroke-width="6"/>
+      <rect x="14" y="14" width="480" height="240" fill="#1a1a1a" opacity="0.0"/>
+      <text x="240" y="135" text-anchor="middle" font-family="Space Grotesk, Inter, sans-serif" font-weight="700" font-size="120" fill="#ffffff" letter-spacing="-4">AI</text>
+      <text x="240" y="200" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="700" font-size="22" fill="#ffffff" letter-spacing="6">SKILL ACADEMY</text>
+    </g>
+    <!-- Bottom small cards -->
+    <g transform="translate(160 600)">
+      <rect x="0" y="0" width="160" height="60" fill="#ffffff" stroke="#1a1a1a" stroke-width="4"/>
+      <rect x="6" y="6" width="160" height="60" fill="#1a1a1a" opacity="0"/>
+    </g>
+    <g transform="translate(880 620) rotate(4)">
+      <rect x="0" y="0" width="160" height="60" fill="#fff7e0" stroke="#1a1a1a" stroke-width="4"/>
+    </g>
+  </svg>
+</template>
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">AI</span>
+      <span class="brand-text">AI Skill Academy<span class="sub">By Kanan.co</span></span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="courses.html">Courses</a>
+      <a href="why.html">Why</a>
+      <a href="team.html">Team</a>
+      <a href="pricing.html">Pricing</a>
+    </nav>
+    <a class="nav-cta" href="enroll.html">Enroll Now →</a>
+    <button class="menu-toggle" aria-label="Open menu" aria-expanded="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+  </div>
+</header>
+<div class="mobile-menu" id="mobile-menu">
+  <ul>
+    <li><a href="courses.html">Courses</a></li>
+    <li><a href="why.html">Why This Course</a></li>
+    <li><a href="team.html">Meet the Team</a></li>
+    <li><a href="pricing.html">Pricing & Schedule</a></li>
+    <li><a class="cta" href="enroll.html">Enroll Now</a></li>
+  </ul>
+</div>
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <span class="eyebrow">AI Skill Series · Cohort 04 · 2026</span>
+        <h1>
+          AI skills are<br>
+          your <span class="hl">entry ticket</span><br>
+          to the next <span class="ul">decade.</span>
+        </h1>
+        <p class="lead">
+          Five hands-on courses. Twenty days. Industry-recognized certification.
+          Built for students, job seekers, and working professionals who want to
+          stay ahead of the AI curve — not chase it.
+        </p>
+        <div class="hero-ctas">
+          <a class="btn btn-primary btn-lg" href="enroll.html">▶ Enroll Now</a>
+          <a class="btn btn-dark btn-lg" href="courses.html">View Courses ↓</a>
+        </div>
+        <div class="trust-strip">
+          <span>★ 600+ Industry Partners</span>
+          <span>· Built by Kanan.co</span>
+          <span>· 4.9 / 5 cohort rating</span>
+        </div>
+      </div>
+
+      <div class="hero-visual" aria-hidden="true">
+        <div class="frame">
+          <div class="grid-bg"></div>
+          <!-- Composed AI illustration -->
+          <svg viewBox="0 0 400 400" style="position:absolute;inset:0;width:100%;height:100%" xmlns="http://www.w3.org/2000/svg">
+            <!-- Big circle backdrop -->
+            <circle cx="220" cy="200" r="140" fill="#ff4d2e"/>
+            <!-- Person silhouette -->
+            <g transform="translate(140,90)">
+              <!-- Head -->
+              <circle cx="80" cy="60" r="38" fill="#1a1a1a"/>
+              <!-- Body -->
+              <path d="M30 220 Q30 130 80 130 Q130 130 130 220 Z" fill="#1a1a1a"/>
+              <!-- Laptop -->
+              <rect x="22" y="200" width="116" height="70" fill="#f4f1ea" stroke="#1a1a1a" stroke-width="3"/>
+              <rect x="22" y="270" width="116" height="8" fill="#1a1a1a"/>
+              <!-- Screen content -->
+              <rect x="32" y="212" width="40" height="6" fill="#ff4d2e"/>
+              <rect x="32" y="224" width="80" height="4" fill="#1a1a1a"/>
+              <rect x="32" y="234" width="60" height="4" fill="#1a1a1a"/>
+              <rect x="32" y="244" width="70" height="4" fill="#1a1a1a"/>
+              <rect x="32" y="254" width="50" height="4" fill="#2a4cdb"/>
+              <!-- Eyes -->
+              <circle cx="68" cy="58" r="4" fill="#f4f1ea"/>
+              <circle cx="92" cy="58" r="4" fill="#f4f1ea"/>
+            </g>
+            <!-- Sparkles -->
+            <g fill="#1a1a1a">
+              <path d="M340 60 L344 76 L360 80 L344 84 L340 100 L336 84 L320 80 L336 76 Z"/>
+              <path d="M60 320 L63 332 L75 335 L63 338 L60 350 L57 338 L45 335 L57 332 Z"/>
+              <path d="M330 320 L332 328 L340 330 L332 332 L330 340 L328 332 L320 330 L328 328 Z"/>
+            </g>
+          </svg>
+        </div>
+        <div class="float-card" style="top:8%; left:-6%;">
+          <span style="display:block;color:var(--accent);font-size:10px;letter-spacing:0.1em">▸ MODULE 03</span>
+          Prompt anatomy
+        </div>
+        <div class="float-card" style="bottom:12%; right:-8%;">
+          <span style="display:block;color:var(--blue);font-size:10px;letter-spacing:0.1em">✓ COMPLETE</span>
+          Capstone project
+        </div>
+        <div class="float-card" style="bottom:32%; left:-10%; transform: rotate(-4deg);">
+          <span style="display:block;color:var(--green);font-size:10px;letter-spacing:0.1em">↑ +47%</span>
+          Productivity gain
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MARQUEE ============ -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span>Build with AI <span class="star">★</span> Learn the tools <span class="star">★</span> Get certified <span class="star">★</span> Hire-ready in 20 days <span class="star">★</span> Cohort 04 enrolling <span class="star">★</span></span>
+    <span>Build with AI <span class="star">★</span> Learn the tools <span class="star">★</span> Get certified <span class="star">★</span> Hire-ready in 20 days <span class="star">★</span> Cohort 04 enrolling <span class="star">★</span></span>
+  </div>
+</div>
+
+<!-- ============ STATS ============ -->
+<section class="stats-strip" style="padding: 0;">
+  <div class="stats-row">
+    <div class="stat">
+      <div class="stat-num">95<span style="font-size:0.5em">%</span></div>
+      <div class="stat-label">of recruiters prefer AI-skilled candidates</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">10<span style="font-size:0.5em">×</span></div>
+      <div class="stat-label">faster output with AI workflows</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">70<span style="font-size:0.5em">%</span></div>
+      <div class="stat-label">jobs to be reshaped by AI by 2030</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">#1</div>
+      <div class="stat-label">most in-demand skill on LinkedIn</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">0</div>
+      <div class="stat-label">prerequisites — anyone can start</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ COURSE CATALOG (preview) ============ -->
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="section-eyebrow">01 · The Curriculum</div>
+      <h2>Five courses. One complete AI toolkit.</h2>
+      <p>Each course is hands-on, project-based, and ends with a capstone you can put on your CV. Pick one, pick four, or take the full bundle.</p>
+    </div>
+
+    <div class="course-grid">
+      <a class="course-card" href="course-detail.html?c=chatgpt">
+        <div class="icon-box" style="background:var(--cream);">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#1a1a1a" stroke-width="2"><path d="M12 2 L14 8 L20 9 L15.5 13 L17 19 L12 16 L7 19 L8.5 13 L4 9 L10 8 Z"/></svg>
+        </div>
+        <span class="num">C1 · 3 Days · Beginner</span>
+        <h3>ChatGPT for Everyday Work</h3>
+        <p class="desc">Master the conversational AI everyone is talking about. Write better, faster — for school, work, and side projects.</p>
+        <div class="meta"><span>3 modules</span><span>4 hrs</span><span>₹6K</span></div>
+        <span class="arrow">Course details →</span>
+      </a>
+
+      <a class="course-card" href="course-detail.html?c=notebooklm">
+        <div class="icon-box" style="background:#dbe6ff;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#1a1a1a" stroke-width="2"><path d="M4 4h12l4 4v12H4z"/><path d="M16 4v4h4M8 12h8M8 16h6"/></svg>
+        </div>
+        <span class="num">C2 · 5 Days · Beginner</span>
+        <h3>NotebookLM for Research</h3>
+        <p class="desc">Turn 500-page PDFs into searchable insight. Synthesize research, prep for interviews, win debates.</p>
+        <div class="meta"><span>5 modules</span><span>6 hrs</span><span>₹6K</span></div>
+        <span class="arrow">Course details →</span>
+      </a>
+
+      <a class="course-card" href="course-detail.html?c=job-search">
+        <div class="icon-box" style="background:#d4f0dd;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#1a1a1a" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        </div>
+        <span class="num">C3 · 5 Days · All levels</span>
+        <h3>AI-Powered Job Search</h3>
+        <p class="desc">Resume tailoring, cover letters, mock interviews, LinkedIn rewrites — all done by AI, supervised by you.</p>
+        <div class="meta"><span>5 modules</span><span>7 hrs</span><span>₹6K</span></div>
+        <span class="arrow">Course details →</span>
+      </a>
+
+      <a class="course-card featured" href="course-detail.html?c=prompt-eng">
+        <div class="icon-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2"><path d="m4 17 6-6-6-6"/><path d="M12 19h8"/></svg>
+        </div>
+        <span class="num">★ Featured · C4 · 5 Days</span>
+        <h3>Prompt Engineering Deep Dive</h3>
+        <p class="desc">Go from prompter to prompt engineer. Anatomy, chain-of-thought, agentic patterns, and reusable prompt systems.</p>
+        <div class="meta"><span>6 modules</span><span>5 hrs</span><span>Capstone</span></div>
+        <span class="arrow" style="color:var(--yellow)">Course details →</span>
+      </a>
+
+      <a class="course-card" href="course-detail.html?c=no-code">
+        <div class="icon-box" style="background:#ffe8d6;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#1a1a1a" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+        </div>
+        <span class="num">C5 · 14 Days · Intermediate</span>
+        <h3>Build Apps with No-Code AI</h3>
+        <p class="desc">Ship a working AI product without writing code. From idea to deployed prototype in two weeks.</p>
+        <div class="meta"><span>8 modules</span><span>20 hrs</span><span>Capstone</span></div>
+        <span class="arrow">Course details →</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FEATURED MODULE (Prompt Eng) ============ -->
+<section style="background: var(--paper-dark); border-top: var(--border); border-bottom: var(--border);">
+  <div class="wrap">
+    <div style="display:grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 5vw, 64px); align-items: center;" class="featured-split">
+      <div>
+        <div class="section-eyebrow">02 · Featured Deep-Dive</div>
+        <h2>Prompt engineering, taken seriously.</h2>
+        <p style="margin: 16px 0 28px; color: var(--ink-soft);">
+          Most people prompt by guessing. We teach prompting as a craft — with reusable
+          patterns, structured reasoning, and evaluation. The skill behind every AI
+          product worth its salt.
+        </p>
+
+        <ul style="display:flex; flex-direction:column; gap:14px; margin-bottom:32px;">
+          <li style="display:flex; gap:14px; align-items:flex-start;">
+            <span style="font-family:var(--font-mono); font-weight:700; color:var(--accent); flex-shrink:0;">01</span>
+            <span><strong>Fundamentals</strong> — Tokens, temperature, models, and why output varies.</span>
+          </li>
+          <li style="display:flex; gap:14px; align-items:flex-start;">
+            <span style="font-family:var(--font-mono); font-weight:700; color:var(--accent); flex-shrink:0;">02</span>
+            <span><strong>Anatomy & structure</strong> — Role, context, instruction, examples, format.</span>
+          </li>
+          <li style="display:flex; gap:14px; align-items:flex-start;">
+            <span style="font-family:var(--font-mono); font-weight:700; color:var(--accent); flex-shrink:0;">03</span>
+            <span><strong>Advanced reasoning</strong> — Chain-of-thought, ReAct, self-consistency, tree-of-thoughts.</span>
+          </li>
+          <li style="display:flex; gap:14px; align-items:flex-start;">
+            <span style="font-family:var(--font-mono); font-weight:700; color:var(--accent); flex-shrink:0;">04</span>
+            <span><strong>Agentic patterns</strong> — Tool use, planning, retrieval, multi-step workflows.</span>
+          </li>
+          <li style="display:flex; gap:14px; align-items:flex-start;">
+            <span style="font-family:var(--font-mono); font-weight:700; color:var(--accent); flex-shrink:0;">05</span>
+            <span><strong>Evaluation</strong> — Test sets, rubrics, A/B prompting, regression tracking.</span>
+          </li>
+          <li style="display:flex; gap:14px; align-items:flex-start;">
+            <span style="font-family:var(--font-mono); font-weight:700; color:var(--accent); flex-shrink:0;">06</span>
+            <span><strong>Capstone</strong> — Ship a domain-specific prompt library on GitHub.</span>
+          </li>
+        </ul>
+
+        <a class="btn btn-primary" href="course-detail.html?c=prompt-eng">Enroll in this course →</a>
+      </div>
+
+      <div>
+        <!-- Prompt anatomy visual -->
+        <div style="background: var(--white); border: var(--border-thick); box-shadow: var(--shadow-lg); padding: 28px; font-family: var(--font-mono); font-size: 13px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; padding-bottom:12px; border-bottom: 2px dashed var(--ink);">
+            <span style="font-weight:700; letter-spacing:0.1em; text-transform:uppercase;">prompt.txt</span>
+            <span style="background:var(--green); color:white; padding:2px 8px; font-size:10px;">✓ EVALUATED</span>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:10px; line-height:1.6;">
+            <div><span style="background:#ffd84d; padding:1px 6px; font-weight:700;">[ROLE]</span> You are a senior data analyst at a SaaS company.</div>
+            <div><span style="background:#ffe8d6; padding:1px 6px; font-weight:700;">[CONTEXT]</span> Q3 churn rose to 4.2% from 3.1% last quarter.</div>
+            <div><span style="background:#dbe6ff; padding:1px 6px; font-weight:700;">[TASK]</span> Identify the top 3 hypotheses worth investigating.</div>
+            <div><span style="background:#d4f0dd; padding:1px 6px; font-weight:700;">[FORMAT]</span> Numbered list with one-sentence rationale each.</div>
+            <div><span style="background:#ffcfc9; padding:1px 6px; font-weight:700;">[CONSTRAINTS]</span> Don't speculate; flag if data is needed.</div>
+            <div style="margin-top:8px; padding-top:12px; border-top: 1px dashed var(--ink); color: var(--muted);">→ Output token cost: 312 · Latency: 1.4s</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  @media (max-width: 880px) {
+    .featured-split { grid-template-columns: 1fr !important; }
+  }
+</style>
+
+<!-- ============ WHO BENEFITS ============ -->
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="section-eyebrow">03 · Who This Is For</div>
+      <h2>Built for the next generation of AI-native professionals.</h2>
+      <p>If you make decisions, write, design, sell, build, or learn — this is for you. No coding background required.</p>
+    </div>
+
+    <div class="persona-grid">
+      <div class="persona"><div class="persona-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#1a1a1a" stroke-width="2"><path d="M22 10 12 4 2 10l10 6 10-6Z"/><path d="M6 12v5l6 3 6-3v-5"/></svg></div><div class="persona-text">UG / PG<br>Students</div></div>
+      <div class="persona"><div class="persona-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#1a1a1a" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="m22 11-3 3-2-2"/></svg></div><div class="persona-text">Active<br>Job Seekers</div></div>
+      <div class="persona"><div class="persona-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#1a1a1a" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M8 7V3h8v4"/></svg></div><div class="persona-text">Working<br>Professionals</div></div>
+      <div class="persona"><div class="persona-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#1a1a1a" stroke-width="2"><path d="M3 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M17 11h4M19 9v4"/></svg></div><div class="persona-text">Career<br>Switchers</div></div>
+      <div class="persona"><div class="persona-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#1a1a1a" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div><div class="persona-text">Solo<br>Freelancers</div></div>
+      <div class="persona"><div class="persona-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#1a1a1a" stroke-width="2"><path d="M3 3h18v18H3z"/><path d="M3 9h18M9 21V9"/></svg></div><div class="persona-text">Content<br>Creators</div></div>
+      <div class="persona"><div class="persona-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#1a1a1a" stroke-width="2"><path d="M12 2v20M2 12h20"/></svg></div><div class="persona-text">Founders &<br>Operators</div></div>
+      <div class="persona"><div class="persona-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#1a1a1a" stroke-width="2"><rect x="4" y="4" width="16" height="16"/><path d="M4 9h16M9 4v16"/></svg></div><div class="persona-text">Designers &<br>Marketers</div></div>
+    </div>
+
+    <div style="text-align:center; margin-top:32px;">
+      <a class="btn btn-dark" href="why.html">See all 15 personas →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CERTIFICATE ============ -->
+<section class="cert-section">
+  <div class="wrap">
+    <div class="cert-grid">
+      <div class="cert-visual">
+        <!-- Certificate mock -->
+        <div style="text-align:center; padding: 24px 16px;">
+          <div style="font-family:var(--font-mono); font-size:11px; letter-spacing:0.2em; text-transform:uppercase; color:var(--muted); margin-bottom:8px;">— Certificate of Completion —</div>
+          <div style="font-family:var(--font-mono); font-size:10px; letter-spacing:0.15em; text-transform:uppercase; margin-bottom: 24px;">AI Skill Academy · Cohort 04</div>
+
+          <div style="font-family:var(--font-display); font-size: clamp(22px, 3vw, 32px); font-weight:700; margin-bottom: 12px;">Awarded to</div>
+          <div style="font-family:var(--font-display); font-size: clamp(28px, 4vw, 42px); font-weight:700; color:var(--accent); margin-bottom: 24px; line-height: 1;">Aanya Sharma</div>
+
+          <div style="font-size:14px; max-width:340px; margin: 0 auto 24px; color: var(--ink-soft); line-height: 1.5;">
+            For successful completion of <strong>Prompt Engineering Deep Dive</strong> with distinction, including capstone evaluation.
+          </div>
+
+          <div style="display:flex; justify-content: space-between; gap: 24px; padding-top: 20px; border-top: 2px dashed var(--ink); font-family:var(--font-mono); font-size:10px; letter-spacing:0.1em; text-transform:uppercase;">
+            <div>
+              <div style="font-weight:700; margin-bottom:2px;">Sandeep Ojha</div>
+              <div style="color: var(--muted);">Founder</div>
+            </div>
+            <div>
+              <div style="width:60px; height:60px; border:2px solid var(--ink); border-radius:50%; display:grid; place-items:center; font-family:var(--font-display); font-weight:700; transform: rotate(-8deg); color: var(--accent);">SEAL</div>
+            </div>
+            <div style="text-align:right;">
+              <div style="font-weight:700; margin-bottom:2px;">ID 0427</div>
+              <div style="color: var(--muted);">Verify online</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="section-eyebrow">04 · Certification</div>
+        <h2>A credential employers can verify.</h2>
+        <p style="margin: 16px 0; color: var(--ink-soft);">
+          Every course ends with a graded capstone and a per-course certificate.
+          Complete the full bundle and earn the AI Skill Academy Master credential —
+          recognized by 600+ industry partners.
+        </p>
+
+        <div class="cert-features">
+          <div class="cert-feat">
+            <div class="check">✓</div>
+            <div><h4>Per-course certificates</h4><p>One for each completed course; stack them up.</p></div>
+          </div>
+          <div class="cert-feat">
+            <div class="check">✓</div>
+            <div><h4>Publicly verifiable</h4><p>Shareable URL with unique ID; LinkedIn-ready badge.</p></div>
+          </div>
+          <div class="cert-feat">
+            <div class="check">✓</div>
+            <div><h4>Graded capstone</h4><p>Reviewed by industry mentors — not just attendance.</p></div>
+          </div>
+          <div class="cert-feat">
+            <div class="check">✓</div>
+            <div><h4>Partner network</h4><p>Direct referrals into our 600+ hiring partners.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TEAM ============ -->
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="section-eyebrow">05 · Faculty</div>
+      <h2>Taught by practitioners, not pundits.</h2>
+      <p>Our eight facilitators have built and shipped AI products at startups, agencies, and Fortune-500s. They teach what they actually do, every week.</p>
+    </div>
+
+    <div class="team-grid">
+      <a class="team-card" href="team.html#mrinal">
+        <div class="team-photo" style="background:#ffd1c4;"><div class="initials">MJ</div><span class="role-tag">PM</span></div>
+        <div class="team-info"><h4>Mrinal Joshi</h4><div class="title">Program Director</div></div>
+      </a>
+      <a class="team-card" href="team.html#kirtan">
+        <div class="team-photo" style="background:#d4f0dd;"><div class="initials">KP</div><span class="role-tag">Lead</span></div>
+        <div class="team-info"><h4>Kirtan Patel</h4><div class="title">Lead Facilitator</div></div>
+      </a>
+      <a class="team-card" href="team.html#ananya">
+        <div class="team-photo" style="background:#dbe6ff;"><div class="initials">AR</div><span class="role-tag">Prompt</span></div>
+        <div class="team-info"><h4>Ananya Rao</h4><div class="title">Prompt Engineering</div></div>
+      </a>
+      <a class="team-card" href="team.html#vihaan">
+        <div class="team-photo" style="background:#fff7e0;"><div class="initials">VS</div><span class="role-tag">No-Code</span></div>
+        <div class="team-info"><h4>Vihaan Shah</h4><div class="title">No-Code & Tools</div></div>
+      </a>
+    </div>
+
+    <div style="text-align:center; margin-top: 32px;">
+      <a class="btn btn-dark" href="team.html">Meet all 8 facilitators →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PRICING ============ -->
+<section style="background: var(--paper-dark); border-top: var(--border); border-bottom: var(--border);">
+  <div class="wrap">
+    <div class="sec-head center">
+      <div class="section-eyebrow">06 · Pricing</div>
+      <h2>Pay for what you need.</h2>
+      <p>All prices include GST. Cohort fees lock in for 12 months — re-attend any session free.</p>
+    </div>
+
+    <div class="pricing-grid">
+      <div class="price-card">
+        <div class="plan-name">Single Course</div>
+        <div class="price"><span class="currency">₹</span>6,000</div>
+        <div class="price-sub">Per course · Pick any one</div>
+        <ul>
+          <li>One course of your choice</li>
+          <li>Live cohort access</li>
+          <li>Per-course certificate</li>
+          <li>Capstone review</li>
+          <li class="dim">Re-attend privilege</li>
+          <li class="dim">Master credential</li>
+        </ul>
+        <a class="btn btn-dark" href="enroll.html?plan=single">Choose Single →</a>
+      </div>
+
+      <div class="price-card featured">
+        <span class="popular-tag">★ Most Popular</span>
+        <div class="plan-name">4-Pack</div>
+        <div class="price"><span class="currency">₹</span>18,000</div>
+        <div class="price-sub">Save ₹6,000 vs individual</div>
+        <ul>
+          <li>Any 4 courses</li>
+          <li>Live cohort access</li>
+          <li>Per-course certificates</li>
+          <li>Capstone reviews</li>
+          <li>Re-attend privilege (12 mo)</li>
+          <li class="dim">Master credential</li>
+        </ul>
+        <a class="btn btn-primary" href="enroll.html?plan=4-pack">Choose 4-Pack →</a>
+      </div>
+
+      <div class="price-card">
+        <div class="plan-name">Full Bundle</div>
+        <div class="price"><span class="currency">₹</span>33,000</div>
+        <div class="price-sub">All 5 courses · Best value</div>
+        <ul>
+          <li>All 5 courses</li>
+          <li>Live cohort access</li>
+          <li>Per-course certificates</li>
+          <li>Capstone reviews</li>
+          <li>Re-attend privilege (12 mo)</li>
+          <li>Master credential + partner referrals</li>
+        </ul>
+        <a class="btn btn-dark" href="enroll.html?plan=full">Choose Full →</a>
+      </div>
+    </div>
+
+    <p style="text-align:center; margin-top:32px; font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted);">
+      Need a corporate / team plan? <a href="#contact" style="color: var(--accent); text-decoration: underline;">Get in touch →</a>
+    </p>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section>
+  <div class="wrap" style="max-width: 880px;">
+    <div class="sec-head center">
+      <div class="section-eyebrow">07 · FAQ</div>
+      <h2>Questions, answered.</h2>
+    </div>
+
+    <div class="faq-list">
+      <details class="faq-item" open>
+        <summary class="faq-q">Do I need to know coding to take these courses?<span class="plus">+</span></summary>
+        <div class="faq-a">No. Every course is designed for absolute beginners. Course 5 (No-Code AI) is literally about building AI products without code. Course 4 (Prompt Engineering) is the most technical, but still requires zero programming experience.</div>
+      </details>
+      <details class="faq-item">
+        <summary class="faq-q">What is the delivery format — online or in-person?<span class="plus">+</span></summary>
+        <div class="faq-a">All cohorts are live online via Zoom, with a private community on Discord. Sessions are recorded so you never miss anything. Weekend and fast-track batches available — pick what suits you at enrollment.</div>
+      </details>
+      <details class="faq-item">
+        <summary class="faq-q">How is the capstone evaluated?<span class="plus">+</span></summary>
+        <div class="faq-a">Each capstone is reviewed by two industry mentors using a published rubric. You'll receive written feedback within 5 business days, and a 30-minute 1:1 review call. Distinctions are awarded for top 15% submissions.</div>
+      </details>
+      <details class="faq-item">
+        <summary class="faq-q">When does the next cohort start?<span class="plus">+</span></summary>
+        <div class="faq-a">Cohort 04 begins the first Monday of next month. We run new cohorts every 6 weeks. Pick your batch during enrollment — your seat is locked once payment is confirmed.</div>
+      </details>
+      <details class="faq-item">
+        <summary class="faq-q">Is there a refund policy?<span class="plus">+</span></summary>
+        <div class="faq-a">Yes. Full refund within 7 days of cohort start if you've attended fewer than 3 sessions, no questions asked. After that, partial credit toward a future cohort is available case by case.</div>
+      </details>
+      <details class="faq-item">
+        <summary class="faq-q">Will this help me actually get a job?<span class="plus">+</span></summary>
+        <div class="faq-a">Course 3 (AI-Powered Job Search) is built specifically for this — resume, interview, LinkedIn, outreach. Full Bundle members get direct referrals into our 600+ partner network. We don't promise jobs; we promise the sharpest job-hunt toolkit you'll ever own.</div>
+      </details>
+      <details class="faq-item">
+        <summary class="faq-q">What if I miss a session?<span class="plus">+</span></summary>
+        <div class="faq-a">Every session is recorded and uploaded to the cohort portal within 24 hours. You also get re-attend privileges for 12 months on 4-Pack and Full Bundle — sit any future session live.</div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FINAL CTA ============ -->
+<section class="cta-band">
+  <div class="wrap" style="position: relative; z-index: 1;">
+    <div class="section-eyebrow" style="background: var(--white); color: var(--accent);">08 · Take The Step</div>
+    <h2 style="margin-top: 16px;">Start your AI journey today.</h2>
+    <p>Cohort 04 has limited seats — early enrollment closes in 9 days. Counsellor calls within 24 hours of enrollment.</p>
+    <div style="display:flex; gap:16px; justify-content:center; flex-wrap:wrap;">
+      <a class="btn btn-dark btn-lg" href="enroll.html">🚀 Enroll Now</a>
+      <a class="btn btn-lg" href="courses.html" style="background:var(--white);">Browse Courses</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="brand" style="margin-bottom: 20px;">
+          <span class="brand-mark">AI</span>
+          <span class="brand-text">AI Skill Academy<span class="sub">By Kanan.co</span></span>
+        </div>
+        <p style="font-size: 14px; opacity: 0.85; max-width: 320px; line-height: 1.6;">
+          The AI skill stack for the next decade. Five courses, twenty days, industry-recognized certification.
+        </p>
+      </div>
+      <div>
+        <h5>Courses</h5>
+        <ul>
+          <li><a href="course-detail.html?c=chatgpt">ChatGPT</a></li>
+          <li><a href="course-detail.html?c=notebooklm">NotebookLM</a></li>
+          <li><a href="course-detail.html?c=job-search">Job Search</a></li>
+          <li><a href="course-detail.html?c=prompt-eng">Prompt Engineering</a></li>
+          <li><a href="course-detail.html?c=no-code">No-Code AI</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Academy</h5>
+        <ul>
+          <li><a href="why.html">Why This Course</a></li>
+          <li><a href="team.html">Meet the Team</a></li>
+          <li><a href="pricing.html">Pricing</a></li>
+          <li><a href="enroll.html">Enroll</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Connect</h5>
+        <ul>
+          <li><a href="mailto:hello@aiskillacademy.ai">hello@aiskillacademy.ai</a></li>
+          <li><a href="tel:+919876543210">+91 98765 43210</a></li>
+          <li><a href="https://wa.me/919876543210">WhatsApp</a></li>
+          <li><a href="https://kanan.co">Kanan.co</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div>© <span data-year></span> AI Skill Academy · A Kanan.co venture</div>
+      <div>Made in India · Built for the world</div>
+    </div>
+  </div>
+</footer>
+
+<!-- ============ MOBILE STICKY CTA ============ -->
+<div class="sticky-cta">
+  <a class="btn btn-primary" href="enroll.html">🚀 Enroll Now — Cohort 04</a>
+</div>
+
+<!-- WhatsApp -->
+<a class="wa-float" href="https://wa.me/919876543210" aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-1 1.1-.2.2-.3.2-.6.1-1.7-.9-3-1.6-4.3-3.5-.3-.6.3-.6.9-1.9.1-.2.1-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.7.4-1 1.1-1.1 2.5-1.1 2.8.1 3.2 2.4 6.1 5.7 7.6 3.2 1.4 3.7 1.1 4.4 1 .9-.1 2-.8 2.3-1.7.3-.8.3-1.6.2-1.7-.1-.2-.3-.2-.6-.3zM12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.5 1.4 5l-1.4 5 5.1-1.3c1.4.7 3 1.1 4.6 1.1 5.5 0 10-4.5 10-10S17.5 2 12 2zm6.6 14c-.3.7-1.5 1.4-2.1 1.5-.6.1-1.3.1-2.1-.1l-1.8-.5c-1.6-.4-3.4-1.8-4.9-4-1.5-2.2-1.4-3.5-1.3-3.9.1-.7.7-1.3 1.1-1.4.4-.1.8-.1 1.1-.1.4 0 .5 0 .7.5l.8 2c.1.2 0 .3 0 .5-.1.2-.3.5-.5.7-.2.2-.4.4-.2.7.2.4.9 1.5 2 2.4 1.3 1.1 2.5 1.5 2.8 1.6.3.1.5.1.7-.1.2-.2.7-.8 1-1.1.2-.2.4-.2.7-.1.3.1 1.9.9 2.2 1.1.3.2.5.2.6.4.1.2.1.7-.2 1.4z"/></svg>
+</a>
+
+<script src="assets/partials.js"></script>
+</body>
+</html>

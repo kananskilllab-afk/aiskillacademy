@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Enroll — AI Skill Academy</title>
+<meta name="description" content="Three-step enrollment for the AI Skill Academy. Counsellor calls within 24 hours." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
+<style>
+  /* Page-specific tweaks */
+  .opt {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    cursor: pointer;
+    border: var(--border);
+    background: var(--white);
+    padding: 20px;
+    transition: transform .12s ease, box-shadow .12s ease, background .12s ease;
+    position: relative;
+  }
+  .opt:hover { transform: translate(-2px,-2px); box-shadow: var(--shadow); }
+  .opt input[type="radio"] {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .opt .opt-radio {
+    width: 22px;
+    height: 22px;
+    border: var(--border);
+    background: var(--paper);
+    flex-shrink: 0;
+    position: relative;
+  }
+  .opt input[type="radio"]:checked ~ .opt-content .opt-radio {
+    background: var(--accent);
+  }
+  .opt input[type="radio"]:checked ~ .opt-content .opt-radio::after {
+    content: "";
+    position: absolute;
+    inset: 4px;
+    background: var(--white);
+  }
+  .opt input[type="radio"]:checked ~ .opt-content {
+    /* visual emphasis via parent */
+  }
+  .opt:has(input:checked) {
+    background: var(--cream);
+    box-shadow: var(--shadow);
+  }
+  .opt-content {
+    display: flex;
+    gap: 14px;
+    width: 100%;
+  }
+  .opt-body { flex: 1; }
+  .opt-body h4 { font-size: 17px; margin-bottom: 4px; }
+  .opt-body .meta { font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin-bottom: 6px; }
+  .opt-body p { font-size: 14px; color: var(--ink-soft); }
+  .opt-price {
+    font-family: var(--font-display);
+    font-size: 22px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  .panel { display: none; }
+  .panel.active { display: block; }
+
+  .step.done .step-num::after {
+    content: "✓";
+  }
+  .step.done .step-num { font-size: 0; }
+  .step.done .step-num::after { font-size: 14px; }
+
+  .success-panel {
+    text-align: center;
+    padding: 24px 0;
+  }
+  .success-icon {
+    width: 88px;
+    height: 88px;
+    background: var(--green);
+    color: var(--white);
+    display: grid;
+    place-items: center;
+    margin: 0 auto 24px;
+    border: var(--border-thick);
+    box-shadow: var(--shadow);
+    font-size: 44px;
+    font-weight: 700;
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">AI</span>
+      <span class="brand-text">AI Skill Academy<span class="sub">By Kanan.co</span></span>
+    </a>
+    <nav class="nav-links">
+      <a href="courses.html">Courses</a>
+      <a href="why.html">Why</a>
+      <a href="team.html">Team</a>
+      <a href="pricing.html">Pricing</a>
+    </nav>
+    <a class="nav-cta" href="enroll.html">Enroll Now →</a>
+    <button class="menu-toggle" aria-label="Open menu" aria-expanded="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+  </div>
+</header>
+<div class="mobile-menu">
+  <ul>
+    <li><a href="courses.html">Courses</a></li>
+    <li><a href="why.html">Why This Course</a></li>
+    <li><a href="team.html">Meet the Team</a></li>
+    <li><a href="pricing.html">Pricing & Schedule</a></li>
+    <li><a class="cta" href="enroll.html">Enroll Now</a></li>
+  </ul>
+</div>
+
+<section class="page-hero">
+  <div class="wrap">
+    <div class="breadcrumb"><a href="index.html">Home</a><span class="sep">/</span><span>Enroll</span></div>
+    <span class="eyebrow" style="margin-top: 24px;">Three steps · Two minutes</span>
+    <h1>Lock in your seat<br>for Cohort 04.</h1>
+    <p>Enrollment is a quick three-step form. A counsellor will call within 24 hours to confirm batch, payment, and any questions you have.</p>
+  </div>
+</section>
+
+<section style="padding-top: clamp(20px, 3vw, 40px);">
+  <div class="wrap" style="max-width: 920px;">
+    <form id="enroll-form" class="form-shell" novalidate>
+
+      <!-- Step indicator -->
+      <div class="steps" id="steps">
+        <div class="step active" data-step="1"><div class="step-num">1</div><div class="step-label">Plan & Course</div></div>
+        <div class="step" data-step="2"><div class="step-num">2</div><div class="step-label">Your Details</div></div>
+        <div class="step" data-step="3"><div class="step-num">3</div><div class="step-label">Batch & Confirm</div></div>
+      </div>
+
+      <!-- STEP 1: Plan + Course -->
+      <div class="panel active" data-panel="1">
+        <h2 style="margin-bottom: 8px;">Pick your plan.</h2>
+        <p style="color: var(--ink-soft); margin-bottom: 28px;">You can change this at any time before payment. Counsellors are happy to help on the call.</p>
+
+        <div style="display:flex; flex-direction: column; gap: 14px; margin-bottom: 36px;">
+          <label class="opt">
+            <input type="radio" name="plan" value="single" required>
+            <div class="opt-content">
+              <div class="opt-radio"></div>
+              <div class="opt-body">
+                <h4>Single Course</h4>
+                <div class="meta">Pick any one course · Per-course certificate</div>
+                <p>Best if you want to test the waters with one focused topic.</p>
+              </div>
+              <div class="opt-price">₹6,000</div>
+            </div>
+          </label>
+
+          <label class="opt">
+            <input type="radio" name="plan" value="4-pack" required checked>
+            <div class="opt-content">
+              <div class="opt-radio"></div>
+              <div class="opt-body">
+                <h4>4-Pack <span class="tag" style="margin-left: 8px;">★ Popular</span></h4>
+                <div class="meta">Any 4 courses · Save ₹6,000 · Re-attend (12mo)</div>
+                <p>Best if you want serious depth across multiple skills. Most students pick this.</p>
+              </div>
+              <div class="opt-price">₹18,000</div>
+            </div>
+          </label>
+
+          <label class="opt">
+            <input type="radio" name="plan" value="full" required>
+            <div class="opt-content">
+              <div class="opt-radio"></div>
+              <div class="opt-body">
+                <h4>Full Bundle</h4>
+                <div class="meta">All 5 courses · Master credential · Partner referrals</div>
+                <p>Best if you want the full AI stack and an industry-ready certificate.</p>
+              </div>
+              <div class="opt-price">₹33,000</div>
+            </div>
+          </label>
+        </div>
+
+        <h3 style="margin-bottom: 8px; font-size: 22px;">Which course(s) interest you most?</h3>
+        <p style="color: var(--ink-soft); margin-bottom: 20px; font-size: 14px;">Pick one if you're on Single, or up to four for the 4-Pack. (Full Bundle students take all five — no need to pick here.)</p>
+
+        <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-bottom: 36px;">
+          <label class="opt" style="padding: 16px;"><input type="checkbox" name="course" value="chatgpt"><div class="opt-content"><div class="opt-radio" style="border-radius: 0;"></div><div class="opt-body"><h4 style="font-size: 15px; margin: 0;">ChatGPT</h4><div class="meta" style="margin: 0;">3 days · Beginner</div></div></div></label>
+          <label class="opt" style="padding: 16px;"><input type="checkbox" name="course" value="notebooklm"><div class="opt-content"><div class="opt-radio" style="border-radius: 0;"></div><div class="opt-body"><h4 style="font-size: 15px; margin: 0;">NotebookLM</h4><div class="meta" style="margin: 0;">5 days · Beginner</div></div></div></label>
+          <label class="opt" style="padding: 16px;"><input type="checkbox" name="course" value="job-search"><div class="opt-content"><div class="opt-radio" style="border-radius: 0;"></div><div class="opt-body"><h4 style="font-size: 15px; margin: 0;">Job Search</h4><div class="meta" style="margin: 0;">5 days · All levels</div></div></div></label>
+          <label class="opt" style="padding: 16px;"><input type="checkbox" name="course" value="prompt-eng"><div class="opt-content"><div class="opt-radio" style="border-radius: 0;"></div><div class="opt-body"><h4 style="font-size: 15px; margin: 0;">Prompt Engineering</h4><div class="meta" style="margin: 0;">5 days · Intermediate</div></div></div></label>
+          <label class="opt" style="padding: 16px;"><input type="checkbox" name="course" value="no-code"><div class="opt-content"><div class="opt-radio" style="border-radius: 0;"></div><div class="opt-body"><h4 style="font-size: 15px; margin: 0;">No-Code AI</h4><div class="meta" style="margin: 0;">14 days · Intermediate</div></div></div></label>
+        </div>
+
+        <div style="display:flex; justify-content: space-between; align-items: center; padding-top: 24px; border-top: 2px dashed var(--ink); flex-wrap: wrap; gap: 16px;">
+          <a href="pricing.html" style="font-family: var(--font-mono); font-size: 12px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted);">← Back to pricing</a>
+          <button type="button" class="btn btn-primary" data-next="2">Continue →</button>
+        </div>
+      </div>
+
+      <!-- STEP 2: Personal Details -->
+      <div class="panel" data-panel="2">
+        <h2 style="margin-bottom: 8px;">Your details.</h2>
+        <p style="color: var(--ink-soft); margin-bottom: 28px;">We need these to send your batch confirmation and connect you to the cohort. We don't share or spam — promise.</p>
+
+        <div class="form-grid">
+          <div class="field">
+            <label for="name">Full Name *</label>
+            <input id="name" name="name" type="text" placeholder="e.g. Aanya Sharma" required>
+          </div>
+          <div class="field">
+            <label for="age">Age *</label>
+            <input id="age" name="age" type="number" min="13" max="80" placeholder="e.g. 24" required>
+          </div>
+          <div class="field">
+            <label for="email">Email *</label>
+            <input id="email" name="email" type="email" placeholder="you@email.com" required>
+          </div>
+          <div class="field">
+            <label for="phone">Phone (with WhatsApp) *</label>
+            <input id="phone" name="phone" type="tel" placeholder="+91 98765 43210" required>
+          </div>
+          <div class="field">
+            <label for="profession">You are *</label>
+            <select id="profession" name="profession" required>
+              <option value="">Choose one…</option>
+              <option>UG Student</option>
+              <option>PG Student</option>
+              <option>Job Seeker</option>
+              <option>Working Professional</option>
+              <option>Freelancer</option>
+              <option>Founder / Business Owner</option>
+              <option>Career Switcher</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="city">City *</label>
+            <input id="city" name="city" type="text" placeholder="e.g. Bengaluru" required>
+          </div>
+          <div class="field full">
+            <label for="goal">What do you most want to get out of this? *</label>
+            <textarea id="goal" name="goal" rows="3" placeholder="e.g. Get my first AI internship; speed up my marketing workflow; build a side project." required></textarea>
+            <span class="field-hint">A sentence is fine — your counsellor reads this before the call.</span>
+          </div>
+        </div>
+
+        <div style="display:flex; justify-content: space-between; align-items: center; padding-top: 24px; margin-top: 32px; border-top: 2px dashed var(--ink); flex-wrap: wrap; gap: 16px;">
+          <button type="button" class="btn btn-sm" data-prev="1">← Back</button>
+          <button type="button" class="btn btn-primary" data-next="3">Continue →</button>
+        </div>
+      </div>
+
+      <!-- STEP 3: Batch + Confirm -->
+      <div class="panel" data-panel="3">
+        <h2 style="margin-bottom: 8px;">Pick your batch.</h2>
+        <p style="color: var(--ink-soft); margin-bottom: 28px;">Final step. After you submit, we'll send WhatsApp + email confirmation, then a counsellor calls within 24 hours.</p>
+
+        <div style="display:flex; flex-direction: column; gap: 14px; margin-bottom: 28px;">
+          <label class="opt">
+            <input type="radio" name="batch" value="weekday" required checked>
+            <div class="opt-content">
+              <div class="opt-radio"></div>
+              <div class="opt-body">
+                <h4>Weekday Evenings · Cohort 04</h4>
+                <div class="meta">Mon–Fri · 7:30–9:00 PM IST · Starts Mon, Jul 6</div>
+                <p>For students and working professionals who want a steady evening rhythm.</p>
+              </div>
+              <span class="tag tag-blue" style="white-space: nowrap;">12 seats</span>
+            </div>
+          </label>
+
+          <label class="opt">
+            <input type="radio" name="batch" value="weekend" required>
+            <div class="opt-content">
+              <div class="opt-radio"></div>
+              <div class="opt-body">
+                <h4>Weekend Intensive · Cohort 04</h4>
+                <div class="meta">Sat & Sun · 10:00 AM–1:00 PM IST · Starts Sat, Jul 11</div>
+                <p>For people with packed weekdays. Same content, condensed into weekends.</p>
+              </div>
+              <span class="tag tag-green" style="white-space: nowrap;">28 seats</span>
+            </div>
+          </label>
+
+          <label class="opt">
+            <input type="radio" name="batch" value="fasttrack" required>
+            <div class="opt-content">
+              <div class="opt-radio"></div>
+              <div class="opt-body">
+                <h4>Fast-Track · Cohort 05</h4>
+                <div class="meta">Mon–Fri · 11:00 AM–6:00 PM IST · Starts Mon, Aug 24</div>
+                <p>For full-time students and freelancers who want to finish in two weeks.</p>
+              </div>
+              <span class="tag tag-green" style="white-space: nowrap;">40 seats</span>
+            </div>
+          </label>
+        </div>
+
+        <div class="field" style="margin-bottom: 28px;">
+          <label for="hear">How did you hear about us?</label>
+          <select id="hear" name="hear">
+            <option value="">Choose one (optional)…</option>
+            <option>Instagram</option>
+            <option>LinkedIn</option>
+            <option>YouTube</option>
+            <option>Friend / Alumnus</option>
+            <option>Google search</option>
+            <option>Kanan.co</option>
+            <option>Other</option>
+          </select>
+        </div>
+
+        <label style="display:flex; gap: 12px; align-items: flex-start; padding: 16px; background: var(--paper); border: var(--border); margin-bottom: 24px;">
+          <input type="checkbox" name="terms" required style="margin-top: 4px; transform: scale(1.2);">
+          <span style="font-size: 14px;">I agree to the <a href="#" style="text-decoration: underline;">terms of enrollment</a> and confirm I understand the refund policy. *</span>
+        </label>
+
+        <!-- Summary -->
+        <div style="background: var(--cream); border: var(--border); padding: 20px; margin-bottom: 24px;" id="summary">
+          <div style="font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); margin-bottom: 12px;">Your enrollment summary</div>
+          <div style="display:flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px dashed var(--ink); font-size: 14px;"><span>Plan</span><strong id="sum-plan">4-Pack</strong></div>
+          <div style="display:flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px dashed var(--ink); font-size: 14px;"><span>Batch</span><strong id="sum-batch">Weekday Evenings · Cohort 04</strong></div>
+          <div style="display:flex; justify-content: space-between; padding: 10px 0; font-size: 14px;"><span>Total payable (GST incl.)</span><strong id="sum-price" style="font-family: var(--font-display); font-size: 24px;">₹18,000</strong></div>
+        </div>
+
+        <div style="display:flex; justify-content: space-between; align-items: center; padding-top: 24px; border-top: 2px dashed var(--ink); flex-wrap: wrap; gap: 16px;">
+          <button type="button" class="btn btn-sm" data-prev="2">← Back</button>
+          <button type="submit" class="btn btn-primary btn-lg">🚀 Submit Enrollment →</button>
+        </div>
+      </div>
+
+      <!-- STEP 4: Success -->
+      <div class="panel" data-panel="4">
+        <div class="success-panel">
+          <div class="success-icon">✓</div>
+          <h2 style="margin-bottom: 16px;">You're in.</h2>
+          <p style="color: var(--ink-soft); max-width: 540px; margin: 0 auto 32px;">
+            We've received your enrollment for the AI Skill Academy. Watch your WhatsApp and inbox — your counsellor will be in touch within 24 hours with the next steps and payment link.
+          </p>
+
+          <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; max-width: 640px; margin: 0 auto 32px; text-align: left;">
+            <div class="card-flat" style="padding: 18px;">
+              <div style="font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px;">Next 24 hours</div>
+              <strong>WhatsApp confirmation + counsellor call</strong>
+            </div>
+            <div class="card-flat" style="padding: 18px;">
+              <div style="font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px;">Within 3 days</div>
+              <strong>Payment link + cohort welcome kit</strong>
+            </div>
+            <div class="card-flat" style="padding: 18px;">
+              <div style="font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px;">Cohort starts</div>
+              <strong>Mon, Jul 6 · 7:30 PM IST</strong>
+            </div>
+          </div>
+
+          <div style="display:flex; gap: 16px; justify-content: center; flex-wrap: wrap;">
+            <a class="btn btn-dark" href="index.html">← Back to home</a>
+            <a class="btn btn-primary" href="https://wa.me/919876543210">💬 WhatsApp us</a>
+          </div>
+        </div>
+      </div>
+
+    </form>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="brand" style="margin-bottom: 20px;">
+          <span class="brand-mark">AI</span>
+          <span class="brand-text">AI Skill Academy<span class="sub">By Kanan.co</span></span>
+        </div>
+        <p style="font-size: 14px; opacity: 0.85; max-width: 320px; line-height: 1.6;">The AI skill stack for the next decade.</p>
+      </div>
+      <div><h5>Courses</h5><ul>
+        <li><a href="course-detail.html?c=chatgpt">ChatGPT</a></li>
+        <li><a href="course-detail.html?c=notebooklm">NotebookLM</a></li>
+        <li><a href="course-detail.html?c=job-search">Job Search</a></li>
+        <li><a href="course-detail.html?c=prompt-eng">Prompt Eng.</a></li>
+        <li><a href="course-detail.html?c=no-code">No-Code AI</a></li>
+      </ul></div>
+      <div><h5>Academy</h5><ul>
+        <li><a href="why.html">Why This Course</a></li>
+        <li><a href="team.html">Meet the Team</a></li>
+        <li><a href="pricing.html">Pricing</a></li>
+        <li><a href="enroll.html">Enroll</a></li>
+      </ul></div>
+      <div><h5>Connect</h5><ul>
+        <li><a href="mailto:hello@aiskillacademy.ai">hello@aiskillacademy.ai</a></li>
+        <li><a href="tel:+919876543210">+91 98765 43210</a></li>
+        <li><a href="https://wa.me/919876543210">WhatsApp</a></li>
+      </ul></div>
+    </div>
+    <div class="footer-bottom">
+      <div>© <span data-year></span> AI Skill Academy</div>
+      <div>Made in India · Built for the world</div>
+    </div>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/919876543210" aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-1 1.1-.2.2-.3.2-.6.1-1.7-.9-3-1.6-4.3-3.5-.3-.6.3-.6.9-1.9.1-.2.1-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.7.4-1 1.1-1.1 2.5-1.1 2.8.1 3.2 2.4 6.1 5.7 7.6 3.2 1.4 3.7 1.1 4.4 1 .9-.1 2-.8 2.3-1.7.3-.8.3-1.6.2-1.7-.1-.2-.3-.2-.6-.3zM12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.5 1.4 5l-1.4 5 5.1-1.3c1.4.7 3 1.1 4.6 1.1 5.5 0 10-4.5 10-10S17.5 2 12 2z"/></svg>
+</a>
+
+<script src="assets/partials.js"></script>
+<script>
+  // ---- Multi-step form logic ----
+  const form = document.getElementById('enroll-form');
+  const panels = form.querySelectorAll('[data-panel]');
+  const steps = form.querySelectorAll('[data-step]');
+
+  function showStep(n) {
+    panels.forEach(p => p.classList.toggle('active', +p.dataset.panel === n));
+    steps.forEach(s => {
+      const idx = +s.dataset.step;
+      s.classList.toggle('active', idx === n);
+      s.classList.toggle('done', idx < n);
+    });
+    // Update summary on step 3
+    if (n === 3) updateSummary();
+    window.scrollTo({ top: form.offsetTop - 80, behavior: 'smooth' });
+  }
+
+  // Plan labels & prices
+  const planMap = {
+    'single': { label: 'Single Course', price: '₹6,000' },
+    '4-pack': { label: '4-Pack', price: '₹18,000' },
+    'full': { label: 'Full Bundle', price: '₹33,000' }
+  };
+  const batchMap = {
+    'weekday': 'Weekday Evenings · Cohort 04',
+    'weekend': 'Weekend Intensive · Cohort 04',
+    'fasttrack': 'Fast-Track · Cohort 05'
+  };
+
+  function updateSummary() {
+    const plan = form.querySelector('input[name="plan"]:checked')?.value || '4-pack';
+    const batch = form.querySelector('input[name="batch"]:checked')?.value || 'weekday';
+    document.getElementById('sum-plan').textContent = planMap[plan].label;
+    document.getElementById('sum-price').textContent = planMap[plan].price;
+    document.getElementById('sum-batch').textContent = batchMap[batch];
+  }
+
+  // Step navigation
+  form.addEventListener('click', e => {
+    const next = e.target.closest('[data-next]');
+    const prev = e.target.closest('[data-prev]');
+    if (next) {
+      const target = +next.dataset.next;
+      // Validate current panel
+      const currentPanel = form.querySelector('[data-panel].active');
+      const required = currentPanel.querySelectorAll('input[required], select[required], textarea[required]');
+      let ok = true;
+      required.forEach(r => {
+        if (r.type === 'radio') {
+          if (!form.querySelector(`input[name="${r.name}"]:checked`)) ok = false;
+        } else if (!r.value.trim()) {
+          ok = false;
+          r.style.borderColor = 'var(--accent)';
+          r.style.boxShadow = '0 0 0 3px rgba(255,77,46,0.2)';
+          setTimeout(() => { r.style.borderColor = ''; r.style.boxShadow = ''; }, 2000);
+        }
+      });
+      if (!ok) return;
+      showStep(target);
+    }
+    if (prev) showStep(+prev.dataset.prev);
+  });
+
+  // Submit
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    if (!form.checkValidity()) { form.reportValidity(); return; }
+    showStep(4);
+    // Hide step indicator on success
+    document.getElementById('steps').style.display = 'none';
+  });
+
+  // Handle query params: prefill plan + course
+  const params = new URLSearchParams(location.search);
+  const presetPlan = params.get('plan');
+  const presetCourse = params.get('course');
+  const presetBatch = params.get('batch');
+  if (presetPlan) {
+    const r = form.querySelector(`input[name="plan"][value="${presetPlan}"]`);
+    if (r) r.checked = true;
+  }
+  if (presetCourse) {
+    const c = form.querySelector(`input[name="course"][value="${presetCourse}"]`);
+    if (c) c.checked = true;
+  }
+  if (presetBatch) {
+    const b = form.querySelector(`input[name="batch"][value="${presetBatch}"]`);
+    if (b) b.checked = true;
+  }
+  updateSummary();
+</script>
+</body>
+</html>

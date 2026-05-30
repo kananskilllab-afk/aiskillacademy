@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Skill Academy — Wireframe & Site Architecture</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#f4f1ea;
+    --ink:#1a1a1a;
+    --line:#1a1a1a;
+    --muted:#6b6b6b;
+    --accent:#ff4d2e;
+    --blue:#2a4cdb;
+    --green:#1f7a4d;
+    --shadow:4px 4px 0 #1a1a1a;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:'Inter',sans-serif;
+    background:var(--paper);
+    color:var(--ink);
+    padding:40px 20px;
+    line-height:1.5;
+    background-image:
+      radial-gradient(circle at 1px 1px, rgba(0,0,0,0.12) 1px, transparent 0);
+    background-size:24px 24px;
+  }
+  .container{max-width:1200px;margin:0 auto}
+  .header{
+    border:2px solid var(--ink);
+    background:#fff;
+    padding:24px;
+    margin-bottom:40px;
+    box-shadow:var(--shadow);
+  }
+  .header h1{
+    font-family:'JetBrains Mono',monospace;
+    font-size:28px;
+    font-weight:700;
+    margin-bottom:8px;
+    text-transform:uppercase;
+    letter-spacing:-0.5px;
+  }
+  .header .meta{
+    font-family:'JetBrains Mono',monospace;
+    font-size:12px;
+    color:var(--muted);
+    text-transform:uppercase;
+    letter-spacing:1px;
+  }
+  .header .tag{
+    display:inline-block;
+    background:var(--accent);
+    color:#fff;
+    font-family:'JetBrains Mono',monospace;
+    font-size:11px;
+    padding:3px 10px;
+    margin-right:8px;
+    font-weight:700;
+    letter-spacing:0.5px;
+  }
+  .section-title{
+    font-family:'JetBrains Mono',monospace;
+    font-size:14px;
+    text-transform:uppercase;
+    letter-spacing:2px;
+    margin:40px 0 16px;
+    padding-bottom:8px;
+    border-bottom:2px dashed var(--ink);
+    color:var(--ink);
+  }
+  .section-title .num{
+    background:var(--ink);
+    color:var(--paper);
+    padding:4px 8px;
+    margin-right:10px;
+  }
+
+  /* SITE MAP */
+  .sitemap{
+    background:#fff;
+    border:2px solid var(--ink);
+    padding:32px;
+    box-shadow:var(--shadow);
+    margin-bottom:32px;
+    overflow-x:auto;
+  }
+  .sitemap-tree{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:16px;
+    min-width:900px;
+  }
+  .node{
+    border:2px solid var(--ink);
+    padding:10px 18px;
+    background:#fff;
+    font-family:'JetBrains Mono',monospace;
+    font-size:13px;
+    font-weight:700;
+    text-transform:uppercase;
+    position:relative;
+  }
+  .node.root{background:var(--ink);color:var(--paper);font-size:15px;padding:12px 24px}
+  .node.primary{background:var(--accent);color:#fff}
+  .node.secondary{background:#fff;color:var(--ink)}
+  .node.terminal{background:var(--blue);color:#fff}
+  .connector{
+    width:2px;
+    height:24px;
+    background:var(--ink);
+  }
+  .branches{
+    display:flex;
+    gap:20px;
+    align-items:flex-start;
+    flex-wrap:wrap;
+    justify-content:center;
+  }
+  .branch{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:8px;
+  }
+  .branch-line{
+    width:80%;
+    height:2px;
+    background:var(--ink);
+    margin:8px auto;
+  }
+
+  /* WIREFRAME CANVAS */
+  .wireframes{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:32px;
+    margin-bottom:40px;
+  }
+  @media (max-width:900px){
+    .wireframes{grid-template-columns:1fr}
+  }
+  .wireframe{
+    background:#fff;
+    border:2px solid var(--ink);
+    padding:0;
+    box-shadow:var(--shadow);
+    overflow:hidden;
+  }
+  .wf-label{
+    background:var(--ink);
+    color:var(--paper);
+    padding:10px 16px;
+    font-family:'JetBrains Mono',monospace;
+    font-size:11px;
+    text-transform:uppercase;
+    letter-spacing:1.5px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+  }
+  .wf-label .pill{
+    background:var(--accent);
+    padding:2px 8px;
+    font-size:10px;
+  }
+  .wf-body{
+    padding:16px;
+    min-height:400px;
+  }
+  /* Wireframe blocks */
+  .wb{
+    border:1.5px dashed var(--ink);
+    padding:8px 10px;
+    margin-bottom:8px;
+    font-family:'JetBrains Mono',monospace;
+    font-size:10px;
+    text-transform:uppercase;
+    color:var(--ink);
+    background:#fafafa;
+    position:relative;
+  }
+  .wb.solid{border-style:solid;background:#f0ede5}
+  .wb.tall{min-height:80px;display:flex;align-items:center;justify-content:center;text-align:center}
+  .wb.xtall{min-height:140px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:14px;font-weight:700;letter-spacing:1px}
+  .wb.cta{
+    background:var(--accent);
+    color:#fff;
+    border-color:var(--accent);
+    text-align:center;
+    font-weight:700;
+    padding:12px;
+  }
+  .wb.cta-alt{
+    background:var(--ink);
+    color:var(--paper);
+    border-color:var(--ink);
+    text-align:center;
+    font-weight:700;
+    padding:12px;
+  }
+  .wb.nav{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    border:1.5px solid var(--ink);
+    background:#fff;
+  }
+  .wb-row{
+    display:grid;
+    gap:8px;
+    margin-bottom:8px;
+  }
+  .wb-row.cols-2{grid-template-columns:1fr 1fr}
+  .wb-row.cols-3{grid-template-columns:1fr 1fr 1fr}
+  .wb-row.cols-5{grid-template-columns:repeat(5,1fr)}
+  .wb-row .wb{margin-bottom:0}
+  .annotation{
+    position:absolute;
+    right:-8px;
+    top:-8px;
+    background:var(--blue);
+    color:#fff;
+    width:22px;
+    height:22px;
+    border-radius:50%;
+    font-size:11px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-weight:700;
+  }
+  .img-placeholder{
+    background:repeating-linear-gradient(45deg,#e8e4d8,#e8e4d8 6px,#f0ede5 6px,#f0ede5 12px);
+    border:1.5px solid var(--ink);
+    height:100px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-family:'JetBrains Mono',monospace;
+    font-size:10px;
+    text-transform:uppercase;
+    color:var(--ink);
+  }
+
+  /* USER FLOW */
+  .flow{
+    background:#fff;
+    border:2px solid var(--ink);
+    padding:32px;
+    box-shadow:var(--shadow);
+    margin-bottom:32px;
+    overflow-x:auto;
+  }
+  .flow-track{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    min-width:900px;
+    flex-wrap:nowrap;
+  }
+  .flow-step{
+    flex:1;
+    background:#fff;
+    border:2px solid var(--ink);
+    padding:14px;
+    text-align:center;
+    min-width:140px;
+  }
+  .flow-step .num{
+    background:var(--ink);
+    color:var(--paper);
+    font-family:'JetBrains Mono',monospace;
+    width:24px;
+    height:24px;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    margin:0 auto 8px;
+    font-size:12px;
+    font-weight:700;
+  }
+  .flow-step .title{
+    font-weight:700;
+    font-size:13px;
+    margin-bottom:4px;
+  }
+  .flow-step .desc{
+    font-size:11px;
+    color:var(--muted);
+    line-height:1.3;
+  }
+  .flow-step.cta{background:var(--accent);color:#fff;border-color:var(--accent)}
+  .flow-step.cta .desc{color:rgba(255,255,255,0.85)}
+  .flow-step.cta .num{background:#fff;color:var(--accent)}
+  .flow-arrow{
+    font-family:'JetBrains Mono',monospace;
+    font-size:20px;
+    font-weight:700;
+    color:var(--ink);
+  }
+
+  /* INFO TABLES */
+  .info-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:16px;
+    margin-bottom:32px;
+  }
+  @media (max-width:800px){.info-grid{grid-template-columns:1fr}}
+  .info-card{
+    background:#fff;
+    border:2px solid var(--ink);
+    padding:20px;
+    box-shadow:var(--shadow);
+  }
+  .info-card h3{
+    font-family:'JetBrains Mono',monospace;
+    font-size:13px;
+    text-transform:uppercase;
+    letter-spacing:1px;
+    margin-bottom:12px;
+    padding-bottom:8px;
+    border-bottom:1.5px dashed var(--ink);
+  }
+  .info-card ul{
+    list-style:none;
+    font-size:13px;
+    line-height:1.7;
+  }
+  .info-card ul li{
+    padding-left:18px;
+    position:relative;
+    margin-bottom:4px;
+  }
+  .info-card ul li::before{
+    content:"▸";
+    position:absolute;
+    left:0;
+    color:var(--accent);
+    font-weight:700;
+  }
+  .legend{
+    display:flex;
+    gap:16px;
+    flex-wrap:wrap;
+    margin-bottom:24px;
+    padding:16px;
+    background:#fff;
+    border:2px solid var(--ink);
+    box-shadow:var(--shadow);
+  }
+  .legend-item{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    font-family:'JetBrains Mono',monospace;
+    font-size:11px;
+    text-transform:uppercase;
+  }
+  .legend-box{
+    width:18px;
+    height:18px;
+    border:1.5px solid var(--ink);
+  }
+  .legend-box.cta{background:var(--accent)}
+  .legend-box.alt{background:var(--ink)}
+  .legend-box.content{background:#fafafa;border-style:dashed}
+  .legend-box.image{background:repeating-linear-gradient(45deg,#e8e4d8,#e8e4d8 4px,#f0ede5 4px,#f0ede5 8px)}
+
+  .footer-note{
+    text-align:center;
+    font-family:'JetBrains Mono',monospace;
+    font-size:11px;
+    text-transform:uppercase;
+    letter-spacing:2px;
+    color:var(--muted);
+    margin-top:40px;
+    padding:20px;
+    border-top:2px dashed var(--ink);
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="header">
+    <h1>aiskillacademy.ai — Wireframe & Architecture</h1>
+    <div class="meta">
+      <span class="tag">v1.0</span>
+      <span class="tag">Low-Fidelity</span>
+      Prepared for: Sandeep Ojha · Kanan.co · Target: 15–30 yrs · Mobile-First
+    </div>
+  </div>
+
+  <!-- LEGEND -->
+  <div class="legend">
+    <div class="legend-item"><div class="legend-box content"></div>Content Block</div>
+    <div class="legend-item"><div class="legend-box image"></div>Visual / Image</div>
+    <div class="legend-item"><div class="legend-box cta"></div>Primary CTA (Book Now)</div>
+    <div class="legend-item"><div class="legend-box alt"></div>Secondary CTA</div>
+    <div class="legend-item">○ <span style="color:var(--blue)">●</span> Annotation Marker</div>
+  </div>
+
+  <!-- SITE MAP -->
+  <div class="section-title"><span class="num">01</span> Site Map — Information Architecture</div>
+  <div class="sitemap">
+    <div class="sitemap-tree">
+      <div class="node root">Home / Landing Page</div>
+      <div class="connector"></div>
+      <div class="branches">
+        <div class="branch">
+          <div class="node primary">Course Catalog</div>
+          <div class="branch-line"></div>
+          <div class="node secondary">Course 1: ChatGPT</div>
+          <div class="node secondary">Course 2: NotebookLM</div>
+          <div class="node secondary">Course 3: Job Search</div>
+          <div class="node secondary">Course 4: Prompt Eng.</div>
+          <div class="node secondary">Course 5: No-Code</div>
+        </div>
+        <div class="branch">
+          <div class="node primary">Why This Course</div>
+          <div class="branch-line"></div>
+          <div class="node secondary">Who Benefits</div>
+          <div class="node secondary">AI Advantage Stats</div>
+          <div class="node secondary">Certification</div>
+        </div>
+        <div class="branch">
+          <div class="node primary">Meet The Team</div>
+          <div class="branch-line"></div>
+          <div class="node secondary">8 Facilitators</div>
+        </div>
+        <div class="branch">
+          <div class="node primary">Pricing & Schedule</div>
+          <div class="branch-line"></div>
+          <div class="node secondary">Individual: ₹6K</div>
+          <div class="node secondary">4-Pack: ₹18K</div>
+          <div class="node secondary">Full Bundle: ₹33K</div>
+        </div>
+        <div class="branch">
+          <div class="node terminal">📝 Enrollment Form</div>
+          <div class="branch-line"></div>
+          <div class="node secondary">Step 1: Select Course</div>
+          <div class="node secondary">Step 2: Personal Info</div>
+          <div class="node secondary">Step 3: Confirm</div>
+          <div class="node terminal" style="background:var(--green)">✓ Success Page</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- USER FLOW -->
+  <div class="section-title"><span class="num">02</span> User Flow — Visitor to Enrolled Student</div>
+  <div class="flow">
+    <div class="flow-track">
+      <div class="flow-step">
+        <div class="num">1</div>
+        <div class="title">Landing</div>
+        <div class="desc">Hero + value prop in 3 seconds</div>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step">
+        <div class="num">2</div>
+        <div class="title">Browse Courses</div>
+        <div class="desc">5 cards / scroll catalog</div>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step">
+        <div class="num">3</div>
+        <div class="title">Course Detail</div>
+        <div class="desc">Topics, capstone, fee</div>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step">
+        <div class="num">4</div>
+        <div class="title">Trust Build</div>
+        <div class="desc">Team, certificate, stats</div>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step cta">
+        <div class="num">5</div>
+        <div class="title">BOOK NOW</div>
+        <div class="desc">Online enrollment form</div>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step" style="background:var(--green);color:#fff;border-color:var(--green)">
+        <div class="num" style="background:#fff;color:var(--green)">6</div>
+        <div class="title">Confirmation</div>
+        <div class="desc" style="color:rgba(255,255,255,0.85)">Email + WhatsApp</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DESKTOP WIREFRAME -->
+  <div class="section-title"><span class="num">03</span> Landing Page Wireframe (Desktop + Mobile)</div>
+
+  <div class="wireframes">
+
+    <!-- DESKTOP -->
+    <div class="wireframe">
+      <div class="wf-label">
+        <span>🖥 Desktop · 1440px</span>
+        <span class="pill">Primary</span>
+      </div>
+      <div class="wf-body">
+        <!-- Nav -->
+        <div class="wb nav">
+          <span>LOGO</span>
+          <span style="font-size:9px">Courses · Why · Team · Pricing · <span style="color:var(--accent);font-weight:700">[Enroll →]</span></span>
+        </div>
+
+        <!-- Hero -->
+        <div class="wb-row cols-2">
+          <div>
+            <div class="wb solid" style="font-size:9px">EYEBROW: AI Skill Series</div>
+            <div class="wb xtall" style="font-size:13px">HEADLINE<br>"AI Skills Are Your<br>Entry Ticket"<span class="annotation">1</span></div>
+            <div class="wb" style="font-size:9px">SUBHEAD — 5 courses · 20 days · ₹33K · Certified</div>
+            <div class="wb-row cols-2">
+              <div class="wb cta">▶ ENROLL NOW</div>
+              <div class="wb cta-alt">View Catalog ↓</div>
+            </div>
+            <div class="wb" style="font-size:9px">⭐ TRUST STRIP: 600+ partners · Kanan.co</div>
+          </div>
+          <div>
+            <div class="img-placeholder" style="height:300px">HERO VISUAL<br>Animated AI/Student Imagery</div>
+          </div>
+        </div>
+
+        <!-- Stats Strip -->
+        <div class="wb solid" style="background:var(--ink);color:#fff;text-align:center;padding:14px;font-size:11px">
+          95% · 10× · 70% · #1 · 0 — THE AI ADVANTAGE STRIP<span class="annotation" style="background:var(--accent)">2</span>
+        </div>
+
+        <!-- Course Catalog -->
+        <div class="wb solid" style="text-align:center;font-weight:700;letter-spacing:1px">▼ 5 COURSES AT A GLANCE ▼</div>
+        <div class="wb-row cols-5">
+          <div class="wb tall" style="font-size:8px">C1<br>ChatGPT<br>3 Days</div>
+          <div class="wb tall" style="font-size:8px">C2<br>Notebook<br>LM</div>
+          <div class="wb tall" style="font-size:8px">C3<br>Job<br>Search</div>
+          <div class="wb tall" style="font-size:8px">C4<br>Prompt<br>Engg.</div>
+          <div class="wb tall" style="font-size:8px">C5<br>No-Code</div>
+        </div>
+
+        <!-- Featured Course -->
+        <div class="wb solid" style="text-align:center;font-weight:700;letter-spacing:1px">FEATURED: PROMPT ENGINEERING DEEP DIVE<span class="annotation">3</span></div>
+        <div class="wb-row cols-2">
+          <div class="img-placeholder" style="height:120px">Module Visual</div>
+          <div>
+            <div class="wb" style="font-size:9px">6 modules · 5 hrs · Capstone</div>
+            <div class="wb" style="font-size:9px">▸ Fundamentals</div>
+            <div class="wb" style="font-size:9px">▸ Anatomy & Structure</div>
+            <div class="wb" style="font-size:9px">▸ Advanced Reasoning</div>
+            <div class="wb cta">Book This Course</div>
+          </div>
+        </div>
+
+        <!-- Who Benefits -->
+        <div class="wb solid" style="text-align:center;font-weight:700">WHO THIS IS FOR (15 Personas)</div>
+        <div class="wb-row cols-3">
+          <div class="wb tall" style="font-size:8px">Students</div>
+          <div class="wb tall" style="font-size:8px">Job Seekers</div>
+          <div class="wb tall" style="font-size:8px">Professionals</div>
+        </div>
+
+        <!-- Certificate -->
+        <div class="wb-row cols-2">
+          <div class="img-placeholder" style="height:140px">CERTIFICATE<br>VISUAL</div>
+          <div>
+            <div class="wb solid" style="font-weight:700">Industry-Recognized<br>Credentials<span class="annotation">4</span></div>
+            <div class="wb" style="font-size:9px">✓ Per-course certs</div>
+            <div class="wb" style="font-size:9px">✓ Verifiable online</div>
+          </div>
+        </div>
+
+        <!-- Team -->
+        <div class="wb solid" style="text-align:center;font-weight:700">MEET THE 8-PERSON TEAM</div>
+        <div class="wb-row cols-3">
+          <div class="img-placeholder" style="height:80px;font-size:9px">Mrinal · PM</div>
+          <div class="img-placeholder" style="height:80px;font-size:9px">Kirtan · Lead</div>
+          <div class="img-placeholder" style="height:80px;font-size:9px">+ 6 More</div>
+        </div>
+
+        <!-- Pricing -->
+        <div class="wb solid" style="text-align:center;font-weight:700;background:#fff7e0">💰 PRICING — 3 OPTIONS<span class="annotation">5</span></div>
+        <div class="wb-row cols-3">
+          <div class="wb tall" style="font-size:9px">SINGLE<br>₹6,000</div>
+          <div class="wb tall" style="font-size:9px;background:#fff7e0">4-PACK<br>₹18,000<br>★ Popular</div>
+          <div class="wb tall" style="font-size:9px">FULL<br>₹33,000</div>
+        </div>
+
+        <!-- FAQ -->
+        <div class="wb solid" style="font-size:10px">▸ FAQ Accordion (6–8 items)</div>
+
+        <!-- Final CTA -->
+        <div class="wb cta" style="padding:24px;font-size:14px">🚀 START YOUR AI JOURNEY — ENROLL TODAY<span class="annotation">6</span></div>
+
+        <!-- Footer -->
+        <div class="wb" style="font-size:9px">Footer: Links · Social · Contact · Kanan.co</div>
+      </div>
+    </div>
+
+    <!-- MOBILE -->
+    <div class="wireframe">
+      <div class="wf-label">
+        <span>📱 Mobile · 375px</span>
+        <span class="pill">Priority</span>
+      </div>
+      <div class="wf-body" style="max-width:300px;margin:0 auto">
+        <!-- Nav -->
+        <div class="wb nav">
+          <span>LOGO</span>
+          <span style="font-size:14px">☰</span>
+        </div>
+
+        <!-- Hero (stacked) -->
+        <div class="wb solid" style="font-size:9px">⚡ AI SKILL SERIES</div>
+        <div class="wb xtall" style="font-size:14px;min-height:100px">"AI Skills Are<br>Your Entry<br>Ticket"</div>
+        <div class="wb" style="font-size:9px">5 courses · 20 days · Certified</div>
+        <div class="img-placeholder" style="height:160px">HERO VISUAL</div>
+        <div class="wb cta">▶ ENROLL NOW</div>
+        <div class="wb cta-alt">View Courses ↓</div>
+        <div class="wb" style="font-size:9px;text-align:center">⭐ 600+ Partners · Kanan</div>
+
+        <!-- Stats - horizontal scroll on mobile -->
+        <div class="wb solid" style="background:var(--ink);color:#fff;text-align:center;font-size:10px;padding:14px">
+          ← Swipe Stats: 95% · 10× · 70% →<span class="annotation">7</span>
+        </div>
+
+        <!-- Course Cards - stacked -->
+        <div class="wb solid" style="text-align:center;font-weight:700">5 COURSES</div>
+        <div class="wb tall" style="font-size:10px;background:#fff7e0">C1 · ChatGPT · 3 Days →</div>
+        <div class="wb tall" style="font-size:10px">C2 · NotebookLM · 5 Days →</div>
+        <div class="wb tall" style="font-size:10px">C3 · Job Search · 5 Days →</div>
+        <div class="wb tall" style="font-size:10px">C4 · Prompt Eng. · 5 Days →</div>
+        <div class="wb tall" style="font-size:10px">C5 · No-Code · 14 Days →</div>
+
+        <!-- Who Benefits - vertical -->
+        <div class="wb solid" style="text-align:center;font-weight:700;font-size:10px">WHO BENEFITS</div>
+        <div class="wb" style="font-size:9px">▸ Students UG/PG</div>
+        <div class="wb" style="font-size:9px">▸ Job Seekers</div>
+        <div class="wb" style="font-size:9px">▸ Working Professionals</div>
+        <div class="wb" style="font-size:9px;color:var(--muted)">+ 12 more →</div>
+
+        <!-- Certificate -->
+        <div class="img-placeholder" style="height:140px">CERTIFICATE</div>
+        <div class="wb solid" style="text-align:center;font-weight:700;font-size:10px">Industry-Recognized</div>
+
+        <!-- Team -->
+        <div class="wb solid" style="text-align:center;font-weight:700;font-size:10px">MEET THE TEAM</div>
+        <div class="wb-row cols-2">
+          <div class="img-placeholder" style="height:70px;font-size:8px">Mrinal</div>
+          <div class="img-placeholder" style="height:70px;font-size:8px">Kirtan</div>
+        </div>
+        <div class="wb" style="font-size:9px;text-align:center">See all 8 →</div>
+
+        <!-- Pricing - stacked -->
+        <div class="wb solid" style="text-align:center;font-weight:700;font-size:10px;background:#fff7e0">💰 PRICING</div>
+        <div class="wb tall" style="font-size:10px">SINGLE · ₹6,000</div>
+        <div class="wb tall" style="font-size:10px;background:#fff7e0">★ 4-PACK · ₹18,000</div>
+        <div class="wb tall" style="font-size:10px">FULL · ₹33,000</div>
+
+        <!-- Sticky CTA -->
+        <div class="wb cta" style="padding:20px;font-size:12px;position:relative">
+          🚀 ENROLL NOW
+          <div style="position:absolute;bottom:-22px;left:0;right:0;font-size:8px;color:var(--ink);text-align:center;font-weight:400">↑ Sticky bottom bar on mobile<span class="annotation">8</span></div>
+        </div>
+
+        <div style="height:30px"></div>
+        <div class="wb" style="font-size:9px;text-align:center">Footer</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ANNOTATIONS -->
+  <div class="section-title"><span class="num">04</span> Design Annotations & Rationale</div>
+  <div class="info-grid">
+    <div class="info-card">
+      <h3>① Hero Strategy</h3>
+      <ul>
+        <li>Lead with outcome ("Entry Ticket"), not features</li>
+        <li>3-second comprehension rule for 15–30 yr audience</li>
+        <li>Bold display headline, scannable subhead</li>
+        <li>Two-CTA hierarchy: primary (enroll) + secondary (browse)</li>
+      </ul>
+    </div>
+    <div class="info-card">
+      <h3>② Stats Strip</h3>
+      <ul>
+        <li>From PDF: 95%, 10×, 70%, #1, 0 — strong proof points</li>
+        <li>Placed above the fold of section 2 for instant credibility</li>
+        <li>Dark background = visual break from hero</li>
+      </ul>
+    </div>
+    <div class="info-card">
+      <h3>③ Featured Course Module</h3>
+      <ul>
+        <li>Deep-dive on Prompt Engineering (per your brief)</li>
+        <li>Topics expandable on click — keeps page short</li>
+        <li>Direct CTA per course = reduces friction</li>
+      </ul>
+    </div>
+    <div class="info-card">
+      <h3>④ Certification Block</h3>
+      <ul>
+        <li>Critical trust signal for ₹33K spend</li>
+        <li>Show certificate visual + 4 verification badges</li>
+        <li>Links to verify URL builds authority</li>
+      </ul>
+    </div>
+    <div class="info-card">
+      <h3>⑤ Pricing Tiers (3 Options)</h3>
+      <ul>
+        <li>Anchor: Single ₹6K · Highlight: 4-Pack ₹18K · Premium: Full ₹33K</li>
+        <li>"★ Popular" tag on 4-pack drives the middle choice</li>
+        <li>GST inclusive — no surprises at checkout</li>
+      </ul>
+    </div>
+    <div class="info-card">
+      <h3>⑥ Final CTA + Form</h3>
+      <ul>
+        <li>Form opens in modal/dedicated page</li>
+        <li>3-step wizard: Course → Info → Confirm</li>
+        <li>Minimum fields: Name, Email, Phone, Course, Batch</li>
+        <li>Success → email + WhatsApp confirmation</li>
+      </ul>
+    </div>
+    <div class="info-card">
+      <h3>⑦ Mobile: Horizontal Scroll</h3>
+      <ul>
+        <li>Stats and team cards scroll horizontally</li>
+        <li>Saves vertical space on small screens</li>
+        <li>Cards snap to grid for clean UX</li>
+      </ul>
+    </div>
+    <div class="info-card">
+      <h3>⑧ Mobile: Sticky Bottom CTA</h3>
+      <ul>
+        <li>"Enroll Now" bar fixed to bottom on scroll</li>
+        <li>Highest-converting pattern for mobile education sites</li>
+        <li>Hides on form pages to prevent confusion</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ENROLLMENT FORM WIREFRAME -->
+  <div class="section-title"><span class="num">05</span> Enrollment Form — 3-Step Flow</div>
+  <div class="flow" style="min-height:auto">
+    <div class="flow-track">
+      <div class="flow-step">
+        <div class="num">1</div>
+        <div class="title">Pick Your Course</div>
+        <div class="desc">Single / 4-Pack / Full Bundle</div>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step">
+        <div class="num">2</div>
+        <div class="title">Your Details</div>
+        <div class="desc">Name, Email, Phone, Age, Goal</div>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step">
+        <div class="num">3</div>
+        <div class="title">Batch & Mode</div>
+        <div class="desc">Online · Weekend · Fast-track</div>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step cta">
+        <div class="num">4</div>
+        <div class="title">Submit</div>
+        <div class="desc">Counsellor calls within 24h</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TECH STACK NOTE -->
+  <div class="section-title"><span class="num">06</span> Tech & Implementation Notes</div>
+  <div class="info-grid">
+    <div class="info-card">
+      <h3>Recommended Stack</h3>
+      <ul>
+        <li>Next.js 14 (SEO + speed)</li>
+        <li>Tailwind CSS for styling</li>
+        <li>Framer Motion for animations</li>
+        <li>Form: React Hook Form + EmailJS / Formspree</li>
+        <li>WhatsApp integration via wa.me deep links</li>
+      </ul>
+    </div>
+    <div class="info-card">
+      <h3>Performance Targets</h3>
+      <ul>
+        <li>Lighthouse score: 90+ on mobile</li>
+        <li>LCP under 2.5s, CLS under 0.1</li>
+        <li>Total page weight under 1.5MB</li>
+        <li>Lazy-load below-fold images</li>
+      </ul>
+    </div>
+    <div class="info-card">
+      <h3>Mobile-First Rules</h3>
+      <ul>
+        <li>375px breakpoint as design baseline</li>
+        <li>Tap targets minimum 44×44px</li>
+        <li>No hover-dependent interactions</li>
+        <li>Single column from 0–768px</li>
+      </ul>
+    </div>
+    <div class="info-card">
+      <h3>Conversion Optimisations</h3>
+      <ul>
+        <li>Sticky enrollment CTA on mobile (bottom bar)</li>
+        <li>WhatsApp floating button (right-bottom)</li>
+        <li>Exit-intent popup on desktop only</li>
+        <li>Counter for "Next batch starts in X days"</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-note">
+    End of Wireframe Doc · Hand off to: high-fidelity prototype<br>
+    Next file: <strong>index.html</strong> — production-grade landing page
+  </div>
+
+</div>
+</body>
+</html>
