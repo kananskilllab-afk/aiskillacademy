@@ -65,7 +65,7 @@ const courses = [
     level: 'Beginner to Advanced',
     levelTag: 'tag-yellow',
     title: 'Prompt Engineering Course in Vadodara',
-    desc: 'Write prompts that work: structured, tested, and built for real professional use cases. Leave with a personal prompt library of 20+ tested prompts across 5 professional use cases.',
+    desc: 'Join our Prompt Engineering course in Vadodara and learn to write prompts that work: structured, tested, and built for real professional use cases. Every AI tool runs on prompts, and the quality of what you get out depends entirely on what you put in. Complete this course in two focused days and walk away with a personal prompt library of 20+ tested prompts across 5 professional use cases.',
     sessions: '6 sessions',
     hours: '4 Hours',
     extras: ['20+ prompt library', 'Reasoning techniques', 'Certificate'],

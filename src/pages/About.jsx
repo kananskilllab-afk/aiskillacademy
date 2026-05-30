@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 
@@ -17,6 +17,11 @@ const staggerContainer = {
 };
 
 export default function About() {
+  useEffect(() => {
+    document.title = 'About AISkillAcademy';
+    window.scrollTo({ top: 0 });
+  }, []);
+
   return (
     <main>
       <section className="page-hero">

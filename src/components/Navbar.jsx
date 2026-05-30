@@ -20,8 +20,9 @@ export default function Navbar() {
             <span className="brand-text">AI Skill Academy<span className="sub">By Kanan.co</span></span>
           </Link>
           <nav className="nav-links" aria-label="Primary">
-            <Link to="/courses" className={location.pathname === '/courses' ? 'active' : ''}>Courses</Link>
+            <Link to="/about" className={location.pathname === '/about' ? 'active' : ''}>About Us</Link>
             <Link to="/why" className={location.pathname === '/why' ? 'active' : ''}>Why</Link>
+            <Link to="/courses" className={location.pathname === '/courses' ? 'active' : ''}>Courses</Link>
             <Link to="/team" className={location.pathname === '/team' ? 'active' : ''}>Team</Link>
             <Link to="/pricing" className={location.pathname === '/pricing' ? 'active' : ''}>Pricing</Link>
           </nav>
@@ -41,8 +42,9 @@ export default function Navbar() {
             className="mobile-menu open"
           >
             <ul>
+              <li><Link to="/about">About Us</Link></li>
+              <li><Link to="/why">Why AISkillAcademy</Link></li>
               <li><Link to="/courses">Courses</Link></li>
-              <li><Link to="/why">Why This Course</Link></li>
               <li><Link to="/team">Meet the Team</Link></li>
               <li><Link to="/pricing">Pricing &amp; Schedule</Link></li>
               <li><Link className="cta" to="/enroll">Enroll Now</Link></li>
